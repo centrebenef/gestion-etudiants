@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import inertia from '@inertiajs/vite';
 import { wayfinder } from '@laravel/vite-plugin-wayfinder';
 import tailwindcss from '@tailwindcss/vite';
@@ -7,7 +9,10 @@ import { bunny } from 'laravel-vite-plugin/fonts';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
 const shouldGenerateWayfinder =
-    process.env.VERCEL !== '1' || process.env.WAYFINDER_GENERATE === '1';
+    process.env.WAYFINDER_GENERATE === '1' ||
+    (process.env.VERCEL !== '1' &&
+        process.env.NETLIFY !== 'true' &&
+        existsSync(resolve(process.cwd(), 'vendor/autoload.php')));
 
 export default defineConfig({
     plugins: lazyPlugins(() => [
