@@ -16,7 +16,8 @@ import PasskeyVerify from '@/components/PasskeyVerify.vue';
 defineOptions({
     layout: {
         title: 'Connexion à votre compte',
-        description: 'Entrez votre email et votre mot de passe pour vous connecter',
+        description:
+            'Entrez votre email et votre mot de passe pour vous connecter',
     },
 });
 

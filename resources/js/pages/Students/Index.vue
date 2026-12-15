@@ -20,11 +20,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import {
-    formatShortDate,
-    fullName,
-    genderLabel,
-} from '@/lib/students';
+import { formatShortDate, fullName, genderLabel } from '@/lib/students';
 import { dashboard } from '@/routes';
 import { create, edit, index, show } from '@/routes/students';
 import type { Paginated, Student } from '@/types';
@@ -259,7 +255,9 @@ function askDelete(student: Student): void {
                                     />
                                     <div class="min-w-0">
                                         <Link
-                                            :href="show({ student: student.id })"
+                                            :href="
+                                                show({ student: student.id })
+                                            "
                                             class="font-medium whitespace-nowrap hover:underline"
                                         >
                                             {{ fullName(student) }}
@@ -287,7 +285,9 @@ function askDelete(student: Student): void {
                                     "
                                 >
                                     <component
-                                        :is="student.sexe === 'M' ? Mars : Venus"
+                                        :is="
+                                            student.sexe === 'M' ? Mars : Venus
+                                        "
                                         class="size-4"
                                     />
                                     {{ genderLabel(student.sexe) }}
@@ -304,7 +304,9 @@ function askDelete(student: Student): void {
                                 {{ formatShortDate(student.date_inscription) }}
                             </td>
                             <td class="px-6 py-4">
-                                <div class="flex items-center justify-end gap-1">
+                                <div
+                                    class="flex items-center justify-end gap-1"
+                                >
                                     <Button
                                         variant="ghost"
                                         size="icon-sm"
@@ -312,7 +314,9 @@ function askDelete(student: Student): void {
                                         title="Voir la fiche"
                                     >
                                         <Link
-                                            :href="show({ student: student.id })"
+                                            :href="
+                                                show({ student: student.id })
+                                            "
                                         >
                                             <Eye class="size-4" />
                                             <span class="sr-only">
@@ -327,7 +331,9 @@ function askDelete(student: Student): void {
                                         title="Modifier"
                                     >
                                         <Link
-                                            :href="edit({ student: student.id })"
+                                            :href="
+                                                edit({ student: student.id })
+                                            "
                                         >
                                             <Pencil class="size-4" />
                                             <span class="sr-only">
@@ -354,17 +360,17 @@ function askDelete(student: Student): void {
                 </table>
             </div>
 
-            <div v-if="students.data.length > 0" class="space-y-3 p-4 md:hidden">
+            <div
+                v-if="students.data.length > 0"
+                class="space-y-3 p-4 md:hidden"
+            >
                 <div
                     v-for="(student, position) in students.data"
                     :key="student.id"
                     class="rounded-xl border p-4"
                 >
                     <div class="flex items-start gap-3">
-                        <StudentAvatar
-                            :student="student"
-                            :index="position"
-                        />
+                        <StudentAvatar :student="student" :index="position" />
                         <div class="min-w-0 flex-1">
                             <Link
                                 :href="show({ student: student.id })"
@@ -441,7 +447,10 @@ function askDelete(student: Student): void {
                     étudiants
                 </p>
 
-                <div v-if="students.last_page > 1" class="flex items-center gap-1">
+                <div
+                    v-if="students.last_page > 1"
+                    class="flex items-center gap-1"
+                >
                     <Button
                         variant="outline"
                         size="icon-sm"

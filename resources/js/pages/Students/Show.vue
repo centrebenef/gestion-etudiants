@@ -37,7 +37,9 @@ const props = defineProps<{
 const deleteOpen = ref(false);
 
 const enrollmentDuration = computed(() => {
-    const start = new Date(`${props.student.date_inscription.slice(0, 10)}T00:00:00`);
+    const start = new Date(
+        `${props.student.date_inscription.slice(0, 10)}T00:00:00`,
+    );
     const now = new Date();
     const months =
         (now.getFullYear() - start.getFullYear()) * 12 +
@@ -92,10 +94,7 @@ defineOptions({
                         Modifier
                     </Link>
                 </Button>
-                <Button
-                    variant="destructive"
-                    @click="deleteOpen = true"
-                >
+                <Button variant="destructive" @click="deleteOpen = true">
                     <Trash2 class="size-4" />
                     Supprimer
                 </Button>
@@ -326,9 +325,10 @@ defineOptions({
                     <div
                         class="rounded-lg border border-dashed bg-muted/40 p-4 text-sm text-muted-foreground"
                     >
-                        Les informations de cet étudiant peuvent être modifiées à
-                        tout moment depuis le bouton
-                        <span class="font-medium text-foreground">Modifier</span>.
+                        Les informations de cet étudiant peuvent être modifiées
+                        à tout moment depuis le bouton
+                        <span class="font-medium text-foreground">Modifier</span
+                        >.
                     </div>
                 </CardContent>
             </Card>

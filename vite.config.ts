@@ -6,6 +6,9 @@ import laravel from 'laravel-vite-plugin';
 import { bunny } from 'laravel-vite-plugin/fonts';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
+const shouldGenerateWayfinder =
+    process.env.VERCEL !== '1' || process.env.WAYFINDER_GENERATE === '1';
+
 export default defineConfig({
     plugins: lazyPlugins(() => [
         laravel({
@@ -27,9 +30,13 @@ export default defineConfig({
                 },
             },
         }),
-        wayfinder({
-            formVariants: true,
-        }),
+        ...(shouldGenerateWayfinder
+            ? [
+                  wayfinder({
+                      formVariants: true,
+                  }),
+              ]
+            : []),
     ]),
     server: {
         watch: {
@@ -69,6 +76,9 @@ export default defineConfig({
         ignorePatterns: [
             '.github/**',
             'composer.json',
+            'resources/js/actions/**',
+            'resources/js/routes/**',
+            'resources/js/wayfinder/**',
             'resources/js/components/ui/*',
             'resources/views/mail/*',
         ],

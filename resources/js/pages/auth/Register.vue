@@ -76,7 +76,9 @@ defineOptions({
             </div>
 
             <div class="grid gap-2">
-                <Label for="password_confirmation">Confirmer le mot de passe</Label>
+                <Label for="password_confirmation"
+                    >Confirmer le mot de passe</Label
+                >
                 <PasswordInput
                     id="password_confirmation"
                     required

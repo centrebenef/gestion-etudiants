@@ -135,9 +135,7 @@ function barWidth(total: number): string {
                 :key="card.label"
                 class="gap-0 py-0"
             >
-                <CardContent
-                    class="flex items-start justify-between gap-4 p-5"
-                >
+                <CardContent class="flex items-start justify-between gap-4 p-5">
                     <div>
                         <p class="text-sm font-medium text-muted-foreground">
                             {{ card.label }}
@@ -194,7 +192,9 @@ function barWidth(total: number): string {
                         <GraduationCap class="size-7" />
                     </div>
                     <div class="space-y-1">
-                        <p class="font-semibold">Aucun étudiant pour le moment</p>
+                        <p class="font-semibold">
+                            Aucun étudiant pour le moment
+                        </p>
                         <p class="text-sm text-muted-foreground">
                             Ajoutez votre premier étudiant pour démarrer.
                         </p>
@@ -262,7 +262,11 @@ function barWidth(total: number): string {
                                 <td
                                     class="hidden px-4 py-3.5 text-right text-muted-foreground sm:table-cell"
                                 >
-                                    {{ formatShortDate(student.date_inscription) }}
+                                    {{
+                                        formatShortDate(
+                                            student.date_inscription,
+                                        )
+                                    }}
                                 </td>
                                 <td class="px-4 py-3.5 text-right">
                                     <Button
@@ -300,11 +304,15 @@ function barWidth(total: number): string {
                         >
                             <div
                                 class="h-full bg-sky-500 transition-all"
-                                :style="{ width: `${genderPercentages.garcons}%` }"
+                                :style="{
+                                    width: `${genderPercentages.garcons}%`,
+                                }"
                             />
                             <div
                                 class="h-full bg-rose-400 transition-all"
-                                :style="{ width: `${genderPercentages.filles}%` }"
+                                :style="{
+                                    width: `${genderPercentages.filles}%`,
+                                }"
                             />
                         </div>
 
@@ -370,7 +378,9 @@ function barWidth(total: number): string {
                                     {{ filiere.total }}
                                 </span>
                             </div>
-                            <div class="h-2 overflow-hidden rounded-full bg-muted">
+                            <div
+                                class="h-2 overflow-hidden rounded-full bg-muted"
+                            >
                                 <div
                                     class="h-full rounded-full bg-primary/70"
                                     :style="{ width: barWidth(filiere.total) }"
